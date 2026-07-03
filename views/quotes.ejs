@@ -5,24 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Inspiration</title>
     <link rel="stylesheet" href="/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Import font Poppins dengan style italic dan berbagai ketebalan -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <h1>Daily Inspiration</h1>
-        <p>Temukan semangatmu hari ini!</p>
-    </header>
+    <!-- Latar belakang ungu untuk header -->
+    <div class="header-background">
+        <header>
+            <h1>Daily Inspiration For You</h1>
+            <p>Koleksi kata-kata mutiara</p>
+        </header>
+    </div>
     
+    <!-- Wadah kartu -->
     <div class="quotes-container">
         <% if (quotes.length > 0) { %>
             <% quotes.forEach(quote => { %>
                 <div class="quote-card">
-                    <p class="quote-text">"<%= quote.text %>"</p>
-                    <p class="quote-author">- <%= quote.author %></p>
+                    <!-- Ikon tanda kutip dekoratif -->
+                    <span class="quote-icon">“</span>
+                    <p class="quote-text"><%= quote.text %></p>
+                    <p class="quote-author">— <%= quote.author %></p>
                 </div>
             <% }) %>
         <% } else { %>
-            <p>Belum ada kutipan inspirasi hari ini.</p>
+            <p style="text-align: center; width: 100%;">Belum ada kutipan inspirasi hari ini.</p>
         <% } %>
     </div>
 </body>

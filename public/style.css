@@ -6,54 +6,78 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #f4f7f6;
+    background-color: #f4f6f8; /* Abu-abu sangat muda untuk background bawah */
     color: #333;
-    padding: 2rem;
+    min-height: 100vh;
 }
 
-header {
+.header-background {
+    background-color: #7b3af5; /* Warna ungu menyerupai gambar */
+    color: white;
+    /* Padding bawah dibesarkan agar ada ruang untuk ditimpa kartu */
+    padding: 3rem 1rem 8rem 1rem; 
     text-align: center;
-    margin-bottom: 3rem;
 }
 
 header h1 {
-    font-size: 2.5rem;
-    color: #2c3e50;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-size: 1rem;
+    font-weight: 300;
 }
 
 .quotes-container {
     display: grid;
+    /* Membuat grid responsif dengan batas minimum lebar 300px per kartu */
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+    gap: 25px;
+    max-width: 1100px;
+    /* Margin atas negatif (-5rem) adalah trik agar kartu naik menimpa header ungu */
+    margin: -5rem auto 3rem auto; 
+    padding: 0 20px;
 }
 
 .quote-card {
     background: white;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
+    padding: 2.5rem 2rem 2rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.06);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    position: relative;
+    height: 100%;
 }
 
-.quote-card:hover {
-    transform: translateY(-5px);
+/* Styling untuk ikon tanda kutip besar di pojok kiri atas */
+.quote-icon {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 4.5rem;
+    color: #e0e6ed; /* Warna abu-abu kebiruan sangat tipis */
+    font-family: serif;
+    line-height: 1;
 }
 
 .quote-text {
-    font-size: 1.1rem;
-    font-weight: 400;
+    font-size: 1rem;
     font-style: italic;
-    margin-bottom: 1rem;
-    color: #34495e;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    margin-top: 15px; /* Memberi jarak agar tidak menabrak ikon */
+    z-index: 1; /* Memastikan teks berada di atas ikon */
 }
 
 .quote-author {
     font-weight: 600;
     text-align: right;
-    color: #e74c3c;
+    color: #7b3af5; /* Warna ungu selaras dengan header */
+    font-size: 0.9rem;
 }
